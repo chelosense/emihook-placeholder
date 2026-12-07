@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emihook</title>
+<meta name="description" content="Emihook DLC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@200&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #95b806;
+    --bg-panel: #1b1b1b;
+    --bg-head: #242424;
+    --border: #303030;
+    --text: #d8d8d8;
+    --muted: #8c8c8c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #141414;
+    background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAG0lEQVR4nGMQERH5D8I8PDxgmgHGwBCAYQwVAHTKEyEzI70/AAAAAElFTkSuQmCC");
+    background-size: 8px 8px;
+    background-repeat: repeat;
+    image-rendering: pixelated;
+    color: var(--text);
+    font-family: Verdana, Geneva, sans-serif;
+    font-size: 11px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  .divider { height: 3px; background: repeating-linear-gradient(90deg, #c0392b 0 16px, var(--green) 16px 32px); }
+  #snow { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+  .wrap { max-width: 460px; margin: 0 auto; padding: 24px 12px; }
+
+  .block {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    margin-bottom: 10px;
+  }
+  .block h2 {
+    background: var(--bg-head);
+    border-bottom: 1px solid var(--border);
+    padding: 6px 10px;
+    font-size: 10px;
+    font-weight: normal;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .inbox { padding: 10px; }
+  .inbox p + p { margin-top: 8px; }
+  .head { padding: 8px 10px; }
+  .titlebox { position: relative; }
+  .hat { position: absolute; width: 44px; height: auto; top: -22px; left: -12px; transform: rotate(-12deg); }
+
+  .title {
+    font-family: "Raleway", Verdana, sans-serif;
+    font-weight: 200;
+    font-size: 26px;
+    line-height: 1;
+    letter-spacing: 1px;
+  }
+  .title .emi { color: #ffffff; }
+  .title .hook { color: var(--green); }
+
+  footer .inbox { color: var(--muted); }
+</style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <div class="divider"></div>
+  <div class="wrap">
+
+    <div class="block">
+      <div class="head titlebox">
+        <svg class="hat" viewBox="0 0 64 48" aria-hidden="true">
+          <path d="M8 38 Q12 10 38 8 Q52 8 58 26 Q46 18 44 38 Z" fill="#c0392b"/>
+          <rect x="4" y="32" width="46" height="11" rx="5.5" fill="#f0f0f0"/>
+          <circle cx="58" cy="27" r="5.5" fill="#f0f0f0"/>
+        </svg>
+        <h1 class="title"><span class="emi">emi</span><span class="hook">hook</span></h1>
+      </div>
+    </div>
+
+    <div class="block">
+      <h2>Info</h2>
+      <div class="inbox">
+        <p>Happy New Year 2027!</p>
+        <p>Emihook DLC is currently in development. Expected release: late summer 2027.</p>
+      </div>
+    </div>
+
+    <footer class="block">
+      <div class="inbox">Emihook 2026&ndash;2027</div>
+    </footer>
+
+  </div>
+  <script>
+    (function () {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      var c = document.getElementById("snow"), x = c.getContext("2d"), w, h, f = [], n = 70;
+      function size() { w = c.width = window.innerWidth; h = c.height = window.innerHeight; }
+      size(); window.addEventListener("resize", size);
+      for (var i = 0; i < n; i++) f.push({ x: Math.random() * w, y: Math.random() * h, r: 1 + Math.random() * 1.8, v: 0.4 + Math.random() * 0.8, d: Math.random() * Math.PI * 2 });
+      function tick() {
+        x.clearRect(0, 0, w, h);
+        x.fillStyle = "rgba(255,255,255,0.75)";
+        for (var i = 0; i < n; i++) {
+          var p = f[i];
+          p.y += p.v; p.d += 0.01; p.x += Math.sin(p.d) * 0.3;
+          if (p.y > h + 4) { p.y = -4; p.x = Math.random() * w; }
+          x.beginPath(); x.arc(p.x, p.y, p.r, 0, Math.PI * 2); x.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+      tick();
+    })();
+  </script>
+</body>
+</html>
